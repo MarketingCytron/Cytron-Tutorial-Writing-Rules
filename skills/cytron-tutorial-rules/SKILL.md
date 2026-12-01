@@ -5,7 +5,7 @@ description: "Apply Cytron's Tutorial Writing Rules when drafting, revamping or 
 
 # Cytron Tutorial Writing Rules
 
-Writer edition (25 Nov 2026), for Cytron staff and interns using any AI tool that supports skills or uploaded instructions.
+Writer edition (1 Dec 2026), for Cytron staff and interns using any AI tool that supports skills or uploaded instructions.
 The live **Cytron Tutorial Guide** page, https://marketingcytron.github.io/Cytron-Tutorial-Writing-Rules/, is the reference
 for writers. Point writers to the guide page, never to the old WI or template. If this skill and the guide page disagree,
 the guide page wins; tell the user about the mismatch so they can ask the Marketing team.
@@ -67,17 +67,21 @@ These override anything stricter below. In reviews, never raise them as misses.
 - **Optional, not compulsory (25 Nov 2026):** don't flag these as misses:
   - **Key Code Explanation** under Sample Code (nice to have).
   - **Versions:** Arduino IDE / toolchain, board package and library versions.
-  - **Empty headings** (e.g. a leftover empty H3).
+  - **Empty Heading 3** (e.g. a leftover empty H3). Empty Heading 2 is flagged again (1 Dec 2026, see below).
   - **Hardware list format:** the "Hardware Components" / "List of Components" section must show the parts, in any
     form: a written list (numbered, bullets, plain lines or a table) or the site's Related Product grid filling an
     empty heading. Both are fine; don't comment on either. Flag it only when the section shows no parts at all (no
     written list and nothing in Related Product). Related Product must still hold the right items and quantities.
   - **Images linked to themselves** (clicking opens the full image).
+- **Empty Heading 2 flagged (1 Dec 2026; replaces the 25 Nov decision for H2):** the redesigned tutorial page draws a
+  short cyan line above every H2, so an empty H2 or an `<h2>&nbsp;</h2>` spacer shows a stray cyan line and a big gap.
+  Flag every empty H2, in high-impact messages too. The fix is an empty line, `<p>&nbsp;</p>`, never an empty heading.
 - **High-impact only (writer messages and re-checks):** report only the obvious issues that hurt the tutorial:
   a real credential or personal detail (token, password, real person's name or face) in text, code or screenshots;
   anything that breaks the build or misleads the reader (code bug, wrong wiring, unsafe voltage, text that doesn't match
   the code); broken or placeholder links; products missing from Related Product (customers can't buy them); a missing
-  Telegram banner; a missing section the reader needs to finish the build (e.g. no code, no wiring). Skip cosmetic points
+  Telegram banner; a missing section the reader needs to finish the build (e.g. no code, no wiring); empty Heading 2
+  spacers (stray cyan lines on the live page). Skip cosmetic points
   (justify, bold vs H3, image file names, minor grammar) unless the user asks for the full review. The SEO fields block
   (filled / not filled) is always included.
 
@@ -141,7 +145,7 @@ literal strings passed to `WiFi.begin()` or `.connect()`. Check rendered Gists a
 | 13 | Downloads & Assets | H2 | Optional | ZIP of diagrams/configs, repos, datasets, example flows, STL/3D files (Cytron storage or an outside site with the owner credited). |
 | 14 | Telegram community banner | no heading | MUST | One banner at the end, centred, 900 px wide, image linked (new window) to the matching community. |
 
-The Hardware Components block and Related Posts below the body come from the Links tab, not the body. Empty headings are tidied when seen but not flagged (25 Nov 2026); an empty Hardware Components heading filled by the product grid is fine.
+The Hardware Components block and Related Posts below the body come from the Links tab, not the body. Empty H2s are flagged (1 Dec 2026: the page draws a cyan line above every H2); empty H3s are tidied when seen but not flagged. An empty Hardware Components heading filled by the product grid is fine.
 Older pages use "List of Components / BOM"; new tutorials use "List of Components".
 
 Telegram banners: download the named file from the Community Banner folder
@@ -190,6 +194,8 @@ Only communities with a banner in the folder are listed; a group without a banne
   paragraphs, lists, tables, the Note under a table, code paragraphs, images, Gist and YouTube embeds, and the banner;
   and one before every H2 and H3. None directly under a heading (the heading sits on its first block), none before the
   first H2, never two in a row.
+- **Every H2 gets a cyan line.** The redesigned page draws a short cyan line above each Heading 2, so never use an
+  empty heading (`<h2>&nbsp;</h2>`) as a spacer: it shows a stray line and a big gap. Use `<p>&nbsp;</p>` instead.
 - **`<code>` is always a code box.** The site turns every `<code>` element into a full-width code box with a Copy
   button, so `<code>` inside a sentence splits the sentence into pieces, and a short word can vanish from it. Inside
   sentences, write pin names, values, addresses, file and function names in plain text or `<strong>` (e.g.
@@ -201,7 +207,7 @@ Only communities with a banner in the folder are listed; a group without a banne
   (`-v2`, `-v3`) so an old copy is never pasted by mistake.
 
 In reviews of a live or saved page, check: `text-align: justify` on body paragraphs; missing `<p>&nbsp;</p>` between
-blocks; `<code>` inside a sentence (renders as a broken-up code box); `<h2>` for sections (not `<p><strong>`); `<strong>`/`<b>` inside headings; inline `font-family`/`font-size` styles; `<hr>` or content before the first `<h2>`; consecutive blocks with no spacing (a `<table>` directly after or before a paragraph or Note included); `<img>` with `src` outside the tutorial's image folder (e.g. googleusercontent.com); image widths over 800 px or enlarged/stretched; banner width ≠ 900 px or not centred; `<a>` without `target="_blank"`.
+blocks; empty `<h2>` (including `<h2>&nbsp;</h2>` spacers); `<code>` inside a sentence (renders as a broken-up code box); `<h2>` for sections (not `<p><strong>`); `<strong>`/`<b>` inside headings; inline `font-family`/`font-size` styles; `<hr>` or content before the first `<h2>`; consecutive blocks with no spacing (a `<table>` directly after or before a paragraph or Note included); `<img>` with `src` outside the tutorial's image folder (e.g. googleusercontent.com); image widths over 800 px or enlarged/stretched; banner width ≠ 900 px or not centred; `<a>` without `target="_blank"`.
 
 ## 2. Title, intro, writing quality
 
@@ -276,7 +282,7 @@ Forgot Password); Tutorial > Tutorials > +; set the SEO URL first.
 
 Other SEO and media rules (MUST):
 - Series hub lists every part; prev/next works both ways.
-- Headings: H2 sections, H3 inside, no H1 in the body (empty headings: not flagged, 25 Nov 2026).
+- Headings: H2 sections, H3 inside, no H1 in the body, no empty H2 (1 Dec 2026; empty H3: not flagged).
 - Internal links: SEO URL only; never `index.php?route=eblog/epost…`. Always link the Getting Started prerequisite.
 - External links: official docs, new window; datasheets as `static.cytron.io` PDF or Google Docs `/preview`, never `/edit`.
 - A graphic (screen capture, schematic, assembly photo) wherever a step needs one. Protip: optional; a diagram or a reused picture is enough, and a code block can stand in for an output screenshot.
@@ -323,6 +329,7 @@ Structure
 - [ ] Demo / Results has photos, a YouTube embed or screen captures
 - [ ] One Telegram banner at the end, linked to the matching community
 - [ ] No leftover placeholders (links, text)
+- [ ] No empty Heading 2 (spacing is an empty line, `<p>&nbsp;</p>`)
 
 Formatting and layout
 - [ ] Every paragraph justified; default font and size; copied text pasted as plain text
