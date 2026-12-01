@@ -106,4 +106,4 @@ Do not edit this repo directly. It is a published copy. The source lives in the 
 `projects/tutorial-writing-guide/` and is pushed here with `publish.sh`. Any change made here is overwritten on the next
 publish.
 
-Last published from hub commit `bdc0c37`.
+Last published from hub commit `6623e7c`.
